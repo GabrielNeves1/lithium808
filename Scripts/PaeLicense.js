@@ -1211,7 +1211,11 @@ namespace PaeLicense
 			PaeLicense.submit();
 			return;
 		}
-		if (obj.keyCode == 8)          // Backspace
+		// Apagar. Os códigos mudam por sistema (JUCE, KeyPress::backspaceKey / deleteKey):
+		//   Backspace: 8 no Windows, 127 no macOS
+		//   Delete:    65582 no Windows (VK_DELETE | 0x10000), 63272 no macOS (NSDeleteFunctionKey)
+		// O campo não tem cursor, então Delete também apaga o último caractere.
+		if (obj.keyCode == 8 || obj.keyCode == 127 || obj.keyCode == 65582 || obj.keyCode == 63272)
 		{
 			var p = PaeLicense.paePassword;
 			if (p.length > 0)
@@ -1220,6 +1224,10 @@ namespace PaeLicense
 			return;
 		}
 		if (obj.keyCode == 9 || obj.keyCode == 27)   // Tab / Esc: nada
+			return;
+		// Setas, Home, End, F1...: no macOS são 63232 a 63743 e no Windows vêm com 0x10000.
+		// Não são texto e não podem entrar na senha.
+		if (obj.keyCode >= 63232)
 			return;
 		// obj.cmd = Ctrl ou Cmd (ScriptingApiContent.h, createKeyboardCallbackObject); com Alt junto é AltGr
 		if (obj.cmd && !obj.alt && (obj.keyCode == 86 || obj.keyCode == 118))   // Ctrl/Cmd+V: colar (gerenciador de senhas)

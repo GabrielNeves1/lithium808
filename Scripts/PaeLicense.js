@@ -122,6 +122,7 @@ namespace PaeLicense
 	// Sessão (só em memória; nunca gravada)
 	reg paeToken = "";
 	reg paeBusy = 0;
+	reg paeEmailTyping = 0;   // 1 = digitando no campo de e-mail (esconde o texto "Email")
 	reg paeFixMode = 0;
 	reg paeCandidates = [];     // licenças deste produto na conta
 	reg paeCandidateIdx = 0;
@@ -1036,7 +1037,7 @@ namespace PaeLicense
 				g.fillRect(r);
 				g.setColour(COL_LINE);
 				g.drawRect(r, 1.0);
-				if (it[0] == "email" && ("" + PaeLicense.Email.getValue()) == "")
+				if (it[0] == "email" && PaeLicense.paeEmailTyping == 0 && ("" + PaeLicense.Email.getValue()) == "")
 				{
 					g.setColour(COL_GREY);
 					g.setFont(FONT, 15.0 * SC * FS);
@@ -1259,11 +1260,27 @@ namespace PaeLicense
 	// Enter no e-mail → senha; qualquer mudança refaz o layout ("Use a different account")
 	inline function onEmailControl(component, value)
 	{
+		paeEmailTyping = 0;   // valor confirmado: o texto "Email" volta se o campo ficou vazio
 		layout();
 		if (Overlay.data.view == "signIn" && Overlay.get("visible"))
 			Password.grabFocus();
 	}
 	Email.setControlCallback(onEmailControl);
+
+	// O valor do campo só muda ao confirmar (Enter ou sair do campo). Sem isto o
+	// texto "Email" desenhado no overlay ficava por baixo do que está sendo digitado.
+	// "all_nonexclusive": o script é avisado de cada tecla e o campo continua recebendo-a.
+	Email.setConsumedKeyPresses("all_nonexclusive");
+	Email.setKeyPressCallback(function(obj)
+	{
+		if (obj.isFocusChange)
+			return;
+		if (PaeLicense.paeEmailTyping == 0)
+		{
+			PaeLicense.paeEmailTyping = 1;
+			PaeLicense.Overlay.repaint();
+		}
+	});
 
 	// ---------------------------------------------------------------
 	// Mouse no overlay: botões e links
@@ -1317,6 +1334,7 @@ namespace PaeLicense
 		else if (over == "other")
 		{
 			PaeLicense.Email.setValue("");
+			PaeLicense.paeEmailTyping = 0;
 			PaeLicense.paePassword = "";
 			PaeLicense.Password.data.show = 0;
 			PaeLicense.layout();

@@ -1,8 +1,9 @@
 /Samples
 /Binaries
-/Presets
+/Presets/Autosave_*.hip
 *.exe
 *.pkg
 *.zip
 RSA.xml
 *.old
+.claude/

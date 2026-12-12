@@ -1,0 +1,8 @@
+/Samples
+/Binaries
+/Presets
+*.exe
+*.pkg
+*.zip
+RSA.xml
+*.old

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<samplemap CrossfadeGamma="1.0" ID="8. 808" RRGroupAmount="1.0" MicPositions=";"
+           SaveMode="2">
+  <sample Root="36" LoKey="0" HiKey="36" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-.wav" Duplicate="0" SampleEnd="220500"
+          MonolithOffset="0" MonolithLength="221184" SampleRate="44100.0"/>
+  <sample Root="37" LoKey="37" HiKey="37" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_1.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="221184" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="38" LoKey="38" HiKey="38" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_2.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="442368" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="39" LoKey="39" HiKey="39" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_3.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="663552" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="40" LoKey="40" HiKey="40" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_4.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="884736" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="41" LoKey="41" HiKey="41" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_5.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="1105920" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="42" LoKey="42" HiKey="42" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_6.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="1327104" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="43" LoKey="43" HiKey="43" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_7.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="1548288" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="44" LoKey="44" HiKey="44" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_8.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="1769472" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="45" LoKey="45" HiKey="45" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_9.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="1990656" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="46" LoKey="46" HiKey="46" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_10.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="2211840" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="47" LoKey="47" HiKey="47" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_11.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="2433024" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="48" LoKey="48" HiKey="48" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_12.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="2654208" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="49" LoKey="49" HiKey="49" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_13.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="2875392" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="50" LoKey="50" HiKey="50" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_14.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="3096576" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="51" LoKey="51" HiKey="51" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_15.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="3317760" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="52" LoKey="52" HiKey="52" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_16.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="3538944" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="53" LoKey="53" HiKey="53" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_17.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="3760128" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="54" LoKey="54" HiKey="54" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_18.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="3981312" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="55" LoKey="55" HiKey="55" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_19.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="4202496" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="56" LoKey="56" HiKey="56" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_20.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="4423680" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="57" LoKey="57" HiKey="57" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_21.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="4644864" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="58" LoKey="58" HiKey="58" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_22.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="4866048" MonolithLength="221184"
+          SampleRate="44100.0"/>
+  <sample Root="59" LoKey="59" HiKey="127" LoVel="0" HiVel="127" RRGroup="1"
+          FileName="{PROJECT_FOLDER}808 #8/808#8-_23.wav" Duplicate="0"
+          SampleEnd="220500" MonolithOffset="5087232" MonolithLength="221184"
+          SampleRate="44100.0"/>
+</samplemap>

@@ -6,13 +6,16 @@ Engine.loadFontAs("{PROJECT_FOLDER}fonts/MonaSans-Regular.ttf", "MonaSans-Regula
 
 // ================== Escala de fonte por sistema ==================
 //
-// No macOS o mesmo tamanho de fonte aparece MAIOR que no Windows (o texto é
-// desenhado de outro jeito em cada sistema). Para a interface ficar igual nos
-// dois, todo tamanho de fonte do projeto passa por este fator.
+// A diferença de tamanho entre macOS e Windows vinha dos arquivos MonaSans-Bold.ttf
+// e MonaSans-Regular.ttf: cada sistema mede a altura da fonte por uma tabela
+// diferente do arquivo (Windows: OS/2 winAscent+winDescent = 1228; macOS: hhea
+// ascender+descender = 967), e nessas duas fontes as tabelas não batiam, então o
+// Mac desenhava o texto 1,27x maior. Os dois .ttf foram corrigidos (hhea igual ao
+// OS/2), e as outras fontes do projeto já tinham as duas tabelas iguais.
 //
-// É o ÚNICO número a ajustar. Ele é calibrado uma vez, no Mac, comparando com
-// um print do Windows. No Windows o fator é 1.0: nada muda.
-const var FONT_SCALE = Engine.getOS() == "OSX" ? 0.88 : 1.0;   // ajuste fino no Mac
+// Por isso o fator fica em 1.0 nos dois sistemas. Ele continua aqui só para um
+// ajuste fino geral no Mac, se for preciso: é o ÚNICO número a mexer.
+const var FONT_SCALE = Engine.getOS() == "OSX" ? 1.0 : 1.0;   // ajuste fino no Mac
 
 // Use em todo tamanho de fonte escrito em script: g.setFont("X", fs(12.0)).
 inline function fs(px)

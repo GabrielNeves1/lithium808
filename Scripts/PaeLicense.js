@@ -1391,7 +1391,10 @@ namespace PaeLicense
 	// Boot
 	// ---------------------------------------------------------------
 	checkDefines();
-	Email.setValue(loadEmail());   // e-mail lembrado (só disco local, nunca rede)
+	// e-mail lembrado (só disco local, nunca rede). Só no plugin exportado: no
+	// editor do HISE o texto do campo é gravado no .hip ao salvar o projeto, e o
+	// e-mail de quem desenvolve iria junto para o repositório.
+	Email.setValue(Engine.isHISE() ? "" : loadEmail());
 	checkTamper();
 	refresh();
 	tamperTimer.startTimer(nextTamperInterval());

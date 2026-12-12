@@ -8,7 +8,7 @@ laf.registerFunction("drawComboBox", function(g, obj)
     g.fillRoundedRectangle(obj.area, 5.0);
 
     g.setColour(Colours.withAlpha(obj.textColour, (obj.enabled && obj.active) ? 1.0 : 0.2));
-    g.setFont("LEDLCD", 20.0);
+    g.setFont("LEDLCD", fs(20.0));
 
     var a = obj.area;
     g.drawAlignedText(obj.text, [a[0] + 10, a[1], a[2] - 10, a[3]], "left");
@@ -44,7 +44,7 @@ laf.registerFunction("drawPopupMenuItem", function(g, obj)
         g.fillRect(a);
     }
 
-    g.setFont("MonaSans-Bold", 12.0);
+    g.setFont("MonaSans-Bold", fs(12.0));
     g.setColour(0xFF212121);
     g.drawAlignedText(obj.text, [a[0] + 20, a[1] + 2, a[2] - 26, a[3] - 4], "left");
 
@@ -63,7 +63,7 @@ laf.registerFunction("drawPopupMenuItem", function(g, obj)
 Content.setValuePopupData(
 {
     "fontName": "MonaSans-Bold",
-    "fontSize": 13,
+    "fontSize": fs(13),
     "margin": 2,
     "borderSize": 0,
     "borderRadius": 5,

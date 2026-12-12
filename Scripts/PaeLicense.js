@@ -80,6 +80,11 @@ namespace PaeLicense
 	// escala pelo tamanho da janela (0.8 numa interface de 400 px), o que deixa a escrita pequena demais
 	// em interface estreita; aqui ela é a constante UI_SCALE do produto.
 	const var SC          = UI_SCALE;
+
+	// Fator só das FONTES (não mexe em medidas de layout). Vem do FONT_SCALE do
+	// projeto (Scripts/FontConfig.js), que compensa o texto maior no macOS.
+	// Se o projeto não define FONT_SCALE, vale 1.0 (tamanhos sem alteração).
+	const var FS          = isDefined(FONT_SCALE) ? FONT_SCALE : 1.0;
 	const var COL_W       = Math.min(Math.round(380 * SC), UI_WIDTH - Math.round(40 * SC));   // coluna central
 	const var FIELD_H     = Math.round(38 * SC);
 	const var EYE_W       = FIELD_H;      // área do olho no campo de senha (quadrada, como no JUCE)
@@ -117,6 +122,7 @@ namespace PaeLicense
 	// Sessão (só em memória; nunca gravada)
 	reg paeToken = "";
 	reg paeBusy = 0;
+	reg paeEmailTyping = 0;   // 1 = digitando no campo de e-mail (esconde o texto "Email")
 	reg paeFixMode = 0;
 	reg paeCandidates = [];     // licenças deste produto na conta
 	reg paeCandidateIdx = 0;
@@ -291,7 +297,7 @@ namespace PaeLicense
 	Email.set("width", COL_W - Math.round(20 * SC));
 	Email.set("height", FIELD_H - 8);
 	Email.set("fontName", FONT);
-	Email.set("fontSize", 15 * SC);
+	Email.set("fontSize", 15 * SC * FS);
 	Email.set("alignment", "left");
 	Email.set("editable", true);
 	Email.set("multiline", false);
@@ -1014,14 +1020,14 @@ namespace PaeLicense
 			if (kind == "title")
 			{
 				g.setColour(COL_TEXT);
-				g.setFont(FONT_BOLD, 22.0 * SC);
+				g.setFont(FONT_BOLD, 22.0 * SC * FS);
 				g.drawAlignedText(it[3], r, "centred");
 			}
 			else if (kind == "sub" || kind == "text")
 			{
 				// centrado na caixa, até 2 linhas (como o Label do JUCE)
 				g.setColour(COL_SUB);
-				g.setFont(FONT, (kind == "sub" ? 14.0 : 13.0) * SC);
+				g.setFont(FONT, (kind == "sub" ? 14.0 : 13.0) * SC * FS);
 				g.drawFittedText(it[3], r, "centred", 2, 1.0);
 			}
 			else if (kind == "field")
@@ -1031,10 +1037,10 @@ namespace PaeLicense
 				g.fillRect(r);
 				g.setColour(COL_LINE);
 				g.drawRect(r, 1.0);
-				if (it[0] == "email" && ("" + PaeLicense.Email.getValue()) == "")
+				if (it[0] == "email" && PaeLicense.paeEmailTyping == 0 && ("" + PaeLicense.Email.getValue()) == "")
 				{
 					g.setColour(COL_GREY);
-					g.setFont(FONT, 15.0 * SC);
+					g.setFont(FONT, 15.0 * SC * FS);
 					g.drawAlignedText("Email", [r[0] + 10 * SC, r[1], r[2] - 20 * SC, r[3]], "left");
 				}
 			}
@@ -1044,7 +1050,7 @@ namespace PaeLicense
 				g.setColour(PaeLicense.paeBusy == 1 ? 0x59D80000 : (down ? 0xFFA20000 : (hot ? 0xFFDE2626 : COL_RED)));
 				g.fillRoundedRectangle(r, 4.0 * SC);
 				g.setColour(PaeLicense.paeBusy == 1 ? 0x66FFFFFF : COL_TEXT);
-				g.setFont(FONT_BOLD, 14.5 * SC);
+				g.setFont(FONT_BOLD, 14.5 * SC * FS);
 				g.drawAlignedText(it[3], r, "centred");
 			}
 			else if (kind == "secondary")
@@ -1052,19 +1058,19 @@ namespace PaeLicense
 				g.setColour(PaeLicense.paeBusy == 1 ? 0x26FFFFFF : (hot ? COL_WHITE70 : COL_WHITE35));
 				g.drawRoundedRectangle([r[0] + 0.5, r[1] + 0.5, r[2] - 1, r[3] - 1], 4.0 * SC, 1.0);
 				g.setColour(PaeLicense.paeBusy == 1 ? 0x66FFFFFF : COL_TEXT);
-				g.setFont(FONT_BOLD, 14.5 * SC);
+				g.setFont(FONT_BOLD, 14.5 * SC * FS);
 				g.drawAlignedText(it[3], r, "centred");
 			}
 			else if (kind == "link")
 			{
 				g.setColour(PaeLicense.paeBusy == 1 ? 0x669A9A9A : (hot ? COL_TEXT : COL_GREY));
-				g.setFont(FONT, 13.0 * SC);
+				g.setFont(FONT, 13.0 * SC * FS);
 				g.drawAlignedText(it[3], r, "centred");
 			}
 			else if (kind == "status")
 			{
 				g.setColour(PaeLicense.paeStatusIsError == 1 ? COL_RED : COL_TEXT);
-				g.setFont(FONT, 13.5 * SC);
+				g.setFont(FONT, 13.5 * SC * FS);
 				g.drawFittedText(it[3], r, "centred", 2, 1.0);
 			}
 			else if (kind == "row")
@@ -1077,7 +1083,7 @@ namespace PaeLicense
 				var line = c.os == "mac" ? "macOS" : "Windows";
 				if (c.created_at != "") line += "  ·  since " + PaeLicense.dateOnly(c.created_at);
 				g.setColour(COL_TEXT);
-				g.setFont(FONT, 13.0 * SC);
+				g.setFont(FONT, 13.0 * SC * FS);
 				if (UI_WIDTH >= 560)
 				{
 					// uma linha, como no JUCE (encolhe até 70% se faltar espaço)
@@ -1088,14 +1094,14 @@ namespace PaeLicense
 					// interface estreita: nome em cima, sistema · desde embaixo
 					g.drawFittedText(name, [r[0], r[1] + 2 * SC, tw, r[3] / 2], "left", 1, 0.7);
 					g.setColour(COL_GREY);
-					g.setFont(FONT, 11.5 * SC);
+					g.setFont(FONT, 11.5 * SC * FS);
 					g.drawFittedText(line, [r[0], r[1] + r[3] / 2 - 2 * SC, tw, r[3] / 2], "left", 1, 0.7);
 				}
 				var canMove = PaeLicense.paeBusy == 0 && !PaeLicense.isCooling(PaeLicense.paeFullNext);
 				g.setColour(canMove ? (hot ? COL_WHITE70 : COL_WHITE35) : 0x26FFFFFF);
 				g.drawRoundedRectangle([br[0] + 0.5, br[1] + 0.5, br[2] - 1, br[3] - 1], 4.0 * SC, 1.0);
 				g.setColour(canMove ? COL_TEXT : 0x66FFFFFF);
-				g.setFont(FONT_BOLD, (UI_WIDTH >= 560 ? 14.5 : 12.5) * SC);
+				g.setFont(FONT_BOLD, (UI_WIDTH >= 560 ? 14.5 : 12.5) * SC * FS);
 				g.drawFittedText("Move to this computer", br, "centred", 1, 0.7);
 			}
 		}
@@ -1123,7 +1129,7 @@ namespace PaeLicense
 		g.fillRect(r);
 		g.setColour(this.data.focused == 1 ? COL_RED : COL_LINE);
 		g.drawRect(r, this.data.focused == 1 ? 2.0 : 1.0);
-		g.setFont(FONT, 15.0 * SC);
+		g.setFont(FONT, 15.0 * SC * FS);
 		var n = PaeLicense.paePassword.length;
 		var textW = r[2] - 2 * pad - EYE_W;   // o texto não passa por baixo do olho
 		var dots = "";
@@ -1254,11 +1260,27 @@ namespace PaeLicense
 	// Enter no e-mail → senha; qualquer mudança refaz o layout ("Use a different account")
 	inline function onEmailControl(component, value)
 	{
+		paeEmailTyping = 0;   // valor confirmado: o texto "Email" volta se o campo ficou vazio
 		layout();
 		if (Overlay.data.view == "signIn" && Overlay.get("visible"))
 			Password.grabFocus();
 	}
 	Email.setControlCallback(onEmailControl);
+
+	// O valor do campo só muda ao confirmar (Enter ou sair do campo). Sem isto o
+	// texto "Email" desenhado no overlay ficava por baixo do que está sendo digitado.
+	// "all_nonexclusive": o script é avisado de cada tecla e o campo continua recebendo-a.
+	Email.setConsumedKeyPresses("all_nonexclusive");
+	Email.setKeyPressCallback(function(obj)
+	{
+		if (obj.isFocusChange)
+			return;
+		if (PaeLicense.paeEmailTyping == 0)
+		{
+			PaeLicense.paeEmailTyping = 1;
+			PaeLicense.Overlay.repaint();
+		}
+	});
 
 	// ---------------------------------------------------------------
 	// Mouse no overlay: botões e links
@@ -1312,6 +1334,7 @@ namespace PaeLicense
 		else if (over == "other")
 		{
 			PaeLicense.Email.setValue("");
+			PaeLicense.paeEmailTyping = 0;
 			PaeLicense.paePassword = "";
 			PaeLicense.Password.data.show = 0;
 			PaeLicense.layout();
@@ -1386,7 +1409,10 @@ namespace PaeLicense
 	// Boot
 	// ---------------------------------------------------------------
 	checkDefines();
-	Email.setValue(loadEmail());   // e-mail lembrado (só disco local, nunca rede)
+	// e-mail lembrado (só disco local, nunca rede). Só no plugin exportado: no
+	// editor do HISE o texto do campo é gravado no .hip ao salvar o projeto, e o
+	// e-mail de quem desenvolve iria junto para o repositório.
+	Email.setValue(Engine.isHISE() ? "" : loadEmail());
 	checkTamper();
 	refresh();
 	tamperTimer.startTimer(nextTamperInterval());

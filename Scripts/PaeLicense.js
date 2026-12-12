@@ -269,6 +269,7 @@ namespace PaeLicense
 	// SVG 2940x484), em vetor — nítido em qualquer zoom. Os "d" do SVG convertidos para o formato de texto
 	// do juce::Path (Path.fromString): um caminho com as letras vermelhas, outro com as brancas.
 	// LOGO_*_BOX = caixa de cada caminho dentro do desenho 2940x484 (g.fillPath estica o caminho na área dada).
+	const var LOGO_DRAW_W = 130.0;   // largura do logo na tela, em px (× UI_SCALE)
 	const var LOGO_W = 2940.0;
 	const var LOGO_H = 484.0;
 	const var LOGO_RED_BOX   = [0.77, 0.52, 1212.19, 255.5];
@@ -1099,9 +1100,9 @@ namespace PaeLicense
 			}
 		}
 
-		// Logo embaixo, centralizado — medidas do JUCE: largura min(170 × escala, 45% da interface),
-		// a 20 × escala do rodapé
-		var lw = Math.min(170.0 * SC, UI_WIDTH * 0.45);
+		// Logo embaixo, centralizado, a 20 × escala do rodapé. Largura LOGO_DRAW_W × escala (o JUCE usa
+		// 170, mas numa janela bem mais larga; em interface de plugin HISE fica grande demais)
+		var lw = Math.min(LOGO_DRAW_W * SC, UI_WIDTH * 0.45);
 		var lh = lw * LOGO_H / LOGO_W;
 		var lx = (UI_WIDTH - lw) / 2;
 		var ly = UI_HEIGHT - lh - 20.0 * SC;

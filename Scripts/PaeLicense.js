@@ -123,6 +123,7 @@ namespace PaeLicense
 	reg paeToken = "";
 	reg paeBusy = 0;
 	reg paeEmailTyping = 0;   // 1 = digitando no campo de e-mail (esconde o texto "Email")
+	reg paeEmailSeen = "";     // último texto do campo de e-mail visto pelo callback
 	reg paeFixMode = 0;
 	reg paeCandidates = [];     // licenças deste produto na conta
 	reg paeCandidateIdx = 0;
@@ -1210,7 +1211,11 @@ namespace PaeLicense
 			PaeLicense.submit();
 			return;
 		}
-		if (obj.keyCode == 8)          // Backspace
+		// Apagar. Os códigos mudam por sistema (JUCE, KeyPress::backspaceKey / deleteKey):
+		//   Backspace: 8 no Windows, 127 no macOS
+		//   Delete:    65582 no Windows (VK_DELETE | 0x10000), 63272 no macOS (NSDeleteFunctionKey)
+		// O campo não tem cursor, então Delete também apaga o último caractere.
+		if (obj.keyCode == 8 || obj.keyCode == 127 || obj.keyCode == 65582 || obj.keyCode == 63272)
 		{
 			var p = PaeLicense.paePassword;
 			if (p.length > 0)
@@ -1219,6 +1224,10 @@ namespace PaeLicense
 			return;
 		}
 		if (obj.keyCode == 9 || obj.keyCode == 27)   // Tab / Esc: nada
+			return;
+		// Setas, Home, End, F1...: no macOS são 63232 a 63743 e no Windows vêm com 0x10000.
+		// Não são texto e não podem entrar na senha.
+		if (obj.keyCode >= 63232)
 			return;
 		// obj.cmd = Ctrl ou Cmd (ScriptingApiContent.h, createKeyboardCallbackObject); com Alt junto é AltGr
 		if (obj.cmd && !obj.alt && (obj.keyCode == 86 || obj.keyCode == 118))   // Ctrl/Cmd+V: colar (gerenciador de senhas)
@@ -1257,9 +1266,31 @@ namespace PaeLicense
 		this.grabFocus();
 	});
 
-	// Enter no e-mail → senha; qualquer mudança refaz o layout ("Use a different account")
+	// O texto "Email" desenhado no overlay tem de sumir enquanto se digita. São dois avisos:
+	//
+	//  1. "updateEachKey": o HISE confere o texto do campo a cada 300 ms e chama este
+	//     callback quando ele mudou. Funciona no Windows e no macOS.
+	//  2. Callback de teclas (abaixo): no Windows avisa na hora de cada tecla. No macOS
+	//     as letras digitadas NÃO passam por ele (o sistema entrega o texto direto ao
+	//     campo), só teclas como Enter; por isso ele sozinho não bastava no Mac.
+	//
+	// Este callback é chamado tanto durante a digitação quanto ao confirmar (Enter ou
+	// sair do campo). Texto diferente do último visto = ainda digitando: só redesenha.
+	// Texto igual = confirmou: refaz o layout ("Use a different account") e vai para a senha.
+	Email.set("updateEachKey", true);
+
 	inline function onEmailControl(component, value)
 	{
+		local v = "" + value;
+
+		if (v != paeEmailSeen)
+		{
+			paeEmailSeen = v;
+			paeEmailTyping = v != "" ? 1 : 0;
+			Overlay.repaint();
+			return;
+		}
+
 		paeEmailTyping = 0;   // valor confirmado: o texto "Email" volta se o campo ficou vazio
 		layout();
 		if (Overlay.data.view == "signIn" && Overlay.get("visible"))
@@ -1267,14 +1298,20 @@ namespace PaeLicense
 	}
 	Email.setControlCallback(onEmailControl);
 
-	// O valor do campo só muda ao confirmar (Enter ou sair do campo). Sem isto o
-	// texto "Email" desenhado no overlay ficava por baixo do que está sendo digitado.
-	// "all_nonexclusive": o script é avisado de cada tecla e o campo continua recebendo-a.
+	// "all_nonexclusive": o script é avisado da tecla e o campo continua recebendo-a.
 	Email.setConsumedKeyPresses("all_nonexclusive");
 	Email.setKeyPressCallback(function(obj)
 	{
 		if (obj.isFocusChange)
 			return;
+
+		if (obj.keyCode == 13)   // Enter → senha (o campo confirma o texto ao perder o foco)
+		{
+			if (PaeLicense.Overlay.data.view == "signIn" && PaeLicense.Overlay.get("visible"))
+				PaeLicense.Password.grabFocus();
+			return;
+		}
+
 		if (PaeLicense.paeEmailTyping == 0)
 		{
 			PaeLicense.paeEmailTyping = 1;
@@ -1335,6 +1372,7 @@ namespace PaeLicense
 		{
 			PaeLicense.Email.setValue("");
 			PaeLicense.paeEmailTyping = 0;
+			PaeLicense.paeEmailSeen = "";
 			PaeLicense.paePassword = "";
 			PaeLicense.Password.data.show = 0;
 			PaeLicense.layout();
@@ -1413,6 +1451,7 @@ namespace PaeLicense
 	// editor do HISE o texto do campo é gravado no .hip ao salvar o projeto, e o
 	// e-mail de quem desenvolve iria junto para o repositório.
 	Email.setValue(Engine.isHISE() ? "" : loadEmail());
+	paeEmailSeen = "" + Email.getValue();
 	checkTamper();
 	refresh();
 	tamperTimer.startTimer(nextTamperInterval());
